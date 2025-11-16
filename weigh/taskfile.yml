@@ -1,0 +1,76 @@
+version: "3"
+
+tasks:
+  makemigrationsb:
+    dir: backend
+    cmds:
+      - uv run ./manage.py makemigrations
+
+  migrateb:
+    dir: backend
+    cmds:
+      - uv run ./manage.py migrate
+
+  runb:
+    dir: backend
+    cmds:
+      - uv run ./manage.py runserver
+
+  runf:
+    dir: app
+    cmds:
+      - npm run tauri dev
+
+  runfhosted:
+    dir: app
+    env:
+      VITE_API_URL: https://main-bvxea6i-ona3rwa2uxmvm.uk-1.platformsh.site/
+    cmds:
+      - npm run tauri dev
+
+  runfsudo:
+    dir: app
+    cmds:
+      - sudo -E env PATH=$PATH task runf
+
+  buildfhosted:
+    dir: app
+    env:
+      VITE_API_URL: https://main-bvxea6i-ona3rwa2uxmvm.uk-1.platformsh.site/
+    cmds:
+      - npm run tauri build -- --debug
+
+  fmtb:
+    cmds:
+      - ruff format .
+      - ruff check --fix .
+
+  fmtf:
+    dir: app/src
+    cmds:
+      - npx prettier --write .
+
+  fmtt:
+    dir: app/src-tauri
+    cmds:
+      - cargo fmt
+
+  fmt:
+    cmds:
+      - task --parallel fmtf fmtb
+
+  apib:
+    dir: backend
+    cmds:
+      - uv run ./manage.py export_openapi_schema --sorted --indent 2 --output api.json
+
+  apif:
+    dir: app
+    cmds:
+      - powershell cp ../backend/api.json api.json
+      - npx @hey-api/openapi-ts
+
+  api:
+    cmds:
+      - task apib
+      - task apif

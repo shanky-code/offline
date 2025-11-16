@@ -1,0 +1,31 @@
+applications:
+  backend:
+    type: "python:3.11"
+
+    source:
+      root: backend
+
+    hooks:
+      build: |
+        pip install uv
+        uv sync
+        uv run manage.py collectstatic --noinput
+
+      deploy: |
+        uv --no-cache run manage.py migrate
+
+    web:
+      commands:
+        start: uv --no-cache run gunicorn app.asgi:application -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT
+
+      locations:
+        /:
+          passthru: true
+          allow: false
+
+    relationships:
+      database: "database:postgresql"
+
+services:
+  database:
+    type: "postgresql:16"

@@ -1,0 +1,22 @@
+### app
+
+- Maintenance menu
+  - Login
+  - Logout
+  - Force refresh (upload and download)
+- Local caching
+- Form structure
+- Pull data from PLC
+- Print the receipt
+- Store data locally
+
+
+### backend
+
+- [x] Init django
+- [x] Auth
+- [ ] Registered vehicles
+- [ ] Transactions
+- [ ] Make django-admin nice
+- [ ] API
+- [x] OpenAPI

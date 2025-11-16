@@ -1,0 +1,11 @@
+- Print
+- Read from PLC
+- Pull logs
+- Push logs
+- Deletions
+- Maintenance mode entrypoint
+- Cache clear options in maintenance mode
+- Auto clean up
+- Show paper status in maintenance mode
+- Push paper status to django-admin
+- Configurable printer configuration

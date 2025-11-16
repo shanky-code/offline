@@ -1,0 +1,674 @@
+{
+  "components": {
+    "schemas": {
+      "Checkpoint": {
+        "properties": {
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp"
+        ],
+        "title": "Checkpoint",
+        "type": "object"
+      },
+      "DeviceOut": {
+        "properties": {
+          "created": {
+            "format": "date-time",
+            "title": "Created",
+            "type": "string"
+          },
+          "facility": {
+            "$ref": "#/components/schemas/FacilityOut"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "is_active": {
+            "default": true,
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "last_active": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Active"
+          },
+          "modified": {
+            "format": "date-time",
+            "title": "Modified",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 128,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "facility",
+          "name"
+        ],
+        "title": "DeviceOut",
+        "type": "object"
+      },
+      "FacilityOut": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "name": {
+            "maxLength": 128,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "FacilityOut",
+        "type": "object"
+      },
+      "LogOut": {
+        "properties": {
+          "company": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company"
+          },
+          "created": {
+            "title": "Created",
+            "type": "integer"
+          },
+          "device": {
+            "format": "uuid",
+            "title": "Device",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "material": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material"
+          },
+          "route": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Route"
+          },
+          "vehicle_number": {
+            "maxLength": 32,
+            "title": "Vehicle Number",
+            "type": "string"
+          },
+          "weight_0": {
+            "title": "Weight 0",
+            "type": "string"
+          },
+          "weight_1": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight 1"
+          }
+        },
+        "required": [
+          "id",
+          "weight_0",
+          "weight_1",
+          "created",
+          "device",
+          "vehicle_number"
+        ],
+        "title": "LogOut",
+        "type": "object"
+      },
+      "OptionOut": {
+        "properties": {
+          "created": {
+            "format": "date-time",
+            "title": "Created",
+            "type": "string"
+          },
+          "facility": {
+            "format": "uuid",
+            "title": "Facility",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "modified": {
+            "format": "date-time",
+            "title": "Modified",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 128,
+            "title": "Name",
+            "type": "string"
+          },
+          "type": {
+            "maxLength": 16,
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "facility",
+          "name",
+          "type"
+        ],
+        "title": "OptionOut",
+        "type": "object"
+      },
+      "PullLogOut": {
+        "properties": {
+          "checkpoint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Checkpoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/LogOut"
+            },
+            "title": "Documents",
+            "type": "array"
+          }
+        },
+        "required": [
+          "documents",
+          "checkpoint"
+        ],
+        "title": "PullLogOut",
+        "type": "object"
+      },
+      "PullOptionsOut": {
+        "properties": {
+          "checkpoint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Checkpoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/OptionOut"
+            },
+            "title": "Documents",
+            "type": "array"
+          }
+        },
+        "required": [
+          "documents",
+          "checkpoint"
+        ],
+        "title": "PullOptionsOut",
+        "type": "object"
+      },
+      "PullRegisteredVehiclesOut": {
+        "properties": {
+          "checkpoint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Checkpoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/RegisteredVehicleOut"
+            },
+            "title": "Documents",
+            "type": "array"
+          }
+        },
+        "required": [
+          "documents",
+          "checkpoint"
+        ],
+        "title": "PullRegisteredVehiclesOut",
+        "type": "object"
+      },
+      "PushLogItemSchema": {
+        "properties": {
+          "assumedMasterState": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PushLogStateSchema"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "newDocumentState": {
+            "$ref": "#/components/schemas/PushLogStateSchema"
+          }
+        },
+        "required": [
+          "assumedMasterState",
+          "newDocumentState"
+        ],
+        "title": "PushLogItemSchema",
+        "type": "object"
+      },
+      "PushLogStateSchema": {
+        "properties": {
+          "company": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company"
+          },
+          "created": {
+            "title": "Created",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "material": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material"
+          },
+          "route": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Route"
+          },
+          "vehicle_number": {
+            "title": "Vehicle Number",
+            "type": "string"
+          },
+          "weight_0": {
+            "title": "Weight 0",
+            "type": "string"
+          },
+          "weight_1": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight 1"
+          }
+        },
+        "required": [
+          "id",
+          "vehicle_number",
+          "weight_0",
+          "created"
+        ],
+        "title": "PushLogStateSchema",
+        "type": "object"
+      },
+      "RegisteredVehicleOut": {
+        "properties": {
+          "base_weight": {
+            "title": "Base Weight",
+            "type": "string"
+          },
+          "created": {
+            "format": "date-time",
+            "title": "Created",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "modified": {
+            "format": "date-time",
+            "title": "Modified",
+            "type": "string"
+          },
+          "vehicle_number": {
+            "maxLength": 32,
+            "title": "Vehicle Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "base_weight",
+          "vehicle_number"
+        ],
+        "title": "RegisteredVehicleOut",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "DeviceAuth": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "",
+    "title": "NinjaAPI",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/devices/me/": {
+      "get": {
+        "description": "Returns the device definition from the auth context.",
+        "operationId": "devices-me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "DeviceAuth": []
+          }
+        ],
+        "summary": "Device Me"
+      }
+    },
+    "/api/logs/pull/": {
+      "post": {
+        "operationId": "pull-logs",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "batch_size",
+            "required": true,
+            "schema": {
+              "title": "Batch Size",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Checkpoint"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PullLogOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "DeviceAuth": []
+          }
+        ],
+        "summary": "Pull Logs"
+      }
+    },
+    "/api/logs/push/": {
+      "post": {
+        "description": "Accept the updates and returns the conflicts.\nhttps://rxdb.info/replication-http.html#implement-the-push-endpoint",
+        "operationId": "push-logs",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/PushLogItemSchema"
+                },
+                "title": "Items",
+                "type": "array"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PushLogStateSchema"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "DeviceAuth": []
+          }
+        ],
+        "summary": "Push Logs"
+      }
+    },
+    "/api/options/pull/": {
+      "post": {
+        "operationId": "pull-options",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "batch_size",
+            "required": true,
+            "schema": {
+              "title": "Batch Size",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Checkpoint"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PullOptionsOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "DeviceAuth": []
+          }
+        ],
+        "summary": "Pull Options"
+      }
+    },
+    "/api/vehicles/pull/": {
+      "post": {
+        "operationId": "pull-registered-vehicles",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "batch_size",
+            "required": true,
+            "schema": {
+              "title": "Batch Size",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Checkpoint"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PullRegisteredVehiclesOut"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "DeviceAuth": []
+          }
+        ],
+        "summary": "Pull Registered Vehicles"
+      }
+    }
+  },
+  "servers": []
+}
